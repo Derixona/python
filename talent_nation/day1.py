@@ -14,3 +14,4 @@ def number_pattern(n):
         steps += num
         
     return steps.strip()
+print(number_pattern(20))
