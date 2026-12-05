@@ -20,7 +20,7 @@ func SumOfSquares(n int) int {
 	return multiple / 6
 }
 
-
+//Difference finds the difference of n be subtracting (SquareOfSum - SumOfSquares ) 
 func Difference(SquareOfSum, SumOfSquares int) int {
     return  SquareOfSum - SumOfSquares
 	panic("Please implement the Difference function")
