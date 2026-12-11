@@ -42,4 +42,16 @@ func main() {
 	//Day 3
 	day3()
 
+	//Day 4
+
+	loOp()
+
+	//Json
+	encodeJson()
+
+	//Read
+	read()
+	//TaskFlow
+	initiAliazation()
+
 }
