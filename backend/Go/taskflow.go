@@ -15,7 +15,7 @@ type Task struct {
 	Done  bool   `json:"done"`
 }
 
-func initiAliazation() {
+/* initiAliazation() {
 
 	tasks := []Task{
 		{ID: 1, Title: "Write a function", Done: false},
@@ -32,8 +32,37 @@ func initiAliazation() {
 	nextID := len(tasks) + 1
 	var tasksMu sync.Mutex
 
-	http.HandleFunc("/tasks", func(w http.ResponseWriter, r *http.Request) {
+}*/
 
+func addTask(tasks []Task, task Task) []Task {
+	return append(tasks, task)
+}
+
+func listTasks(tasks []Task) {
+
+	for _, task := range tasks {
+		fmt.Printf("[%d], [%s], [%t]\n", task.ID, task.Title, task.Done)
+	}
+}
+
+func completeTask(tasks []Task, id int) bool {
+
+	for i := range tasks {
+		if tasks[i].ID == id {
+			tasks[i].Done = true
+			return true
+		}
+	}
+	return false
+}
+
+func newTaskHandler(initialTask []Task) http.Handler {
+	tasks := initialTask
+	nextID := len(tasks) + 1
+	var tasksMu sync.Mutex
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/tasks", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodGet {
 			w.Header().Set("Content-Type", "application/json")
 			tasksMu.Lock()
@@ -82,27 +111,5 @@ func initiAliazation() {
 		}
 
 	})
-	log.Fatal(http.ListenAndServe(":8080", nil))
-}
-
-func addTask(tasks []Task, task Task) []Task {
-	return append(tasks, task)
-}
-
-func listTasks(tasks []Task) {
-
-	for _, task := range tasks {
-		fmt.Printf("[%d], [%s], [%t]\n", task.ID, task.Title, task.Done)
-	}
-}
-
-func completeTask(tasks []Task, id int) bool {
-
-	for i := range tasks {
-		if tasks[i].ID == id {
-			tasks[i].Done = true
-			return true
-		}
-	}
-	return false
+	return mux
 }

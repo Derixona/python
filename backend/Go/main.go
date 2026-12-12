@@ -2,7 +2,9 @@ package main
 
 import (
 	"fmt"
+	"log"
 	projects "myproject/Projects"
+	"net/http"
 
 	"time"
 )
@@ -52,6 +54,10 @@ func main() {
 	//Read
 	read()
 	//TaskFlow
-	initiAliazation()
+	//initiAliazation()
 
+	//newTaskHandler
+	tasks := []Task{}
+	handler := newTaskHandler(tasks)
+	log.Fatal(http.ListenAndServe(":8080", handler))
 }
